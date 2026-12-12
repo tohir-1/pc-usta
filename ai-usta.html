@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.svg">
+  <title>AI USTA — PC USTA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        PC USTA
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="diagnose.html" class="nav-link" data-i18n="nav_diagnose">Diagnostika</a>
+        <a href="ai-usta.html" class="nav-link active" data-i18n="nav_ai">AI USTA</a>
+        <a href="pc-tools.html" class="nav-link" data-i18n="nav_tools">PC Tools</a>
+        <a href="error-library.html" class="nav-link" data-i18n="nav_errors">Xatoliklar</a>
+        <a href="tutorials.html" class="nav-link" data-i18n="nav_tutorials">Qo'llanmalar</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle"></button>
+        <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Kirish</a>
+        <button class="mobile-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="chat-page">
+    <div class="chat-container">
+      <aside class="chat-sidebar">
+        <button class="btn btn-primary" style="width:100%;margin-bottom:1rem;" onclick="AIChat.newChat()" data-i18n="ai_new">Yangi suhbat</button>
+        <div id="chat-history-list" style="flex:1;overflow-y:auto;"></div>
+      </aside>
+      <main class="chat-main">
+        <div class="chat-messages" id="chat-messages">
+          <div class="message ai">
+            <div class="ai-label">AI USTA</div>
+            <div data-i18n="ai_welcome">Salom! Men AI USTA — kompyuter diagnostikasi yordamchisiman. Muammongizni tasvirlab bering, men yordam beraman.</div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <div class="chat-input-wrap">
+            <textarea class="chat-input" id="chat-input" rows="1" data-i18n-placeholder="ai_placeholder" placeholder="Muammongizni yozing..."></textarea>
+            <button class="btn btn-primary" id="chat-send" onclick="AIChat.send()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;text-align:center;" data-i18n="ai_no_key">
+            AI API sozlanmagan. Hozircha oddiy diagnostika tizimidan foydalaning.
+          </p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/language.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>

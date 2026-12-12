@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.svg">
+  <title>Qo'llanmalar — PC USTA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        PC USTA
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="diagnose.html" class="nav-link" data-i18n="nav_diagnose">Diagnostika</a>
+        <a href="ai-usta.html" class="nav-link" data-i18n="nav_ai">AI USTA</a>
+        <a href="pc-tools.html" class="nav-link" data-i18n="nav_tools">PC Tools</a>
+        <a href="error-library.html" class="nav-link" data-i18n="nav_errors">Xatoliklar</a>
+        <a href="tutorials.html" class="nav-link active" data-i18n="nav_tutorials">Qo'llanmalar</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle"></button>
+        <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Kirish</a>
+        <button class="mobile-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding-top:100px;min-height:100vh;">
+    <div class="container">
+      <div class="section-header">
+        <h1 data-i18n="nav_tutorials">Qo'llanmalar</h1>
+        <p>Windows, drayver, tozalash va optimizatsiya bo'yicha qadam-baqadam qo'llanmalar</p>
+      </div>
+
+      <div class="grid-3 stagger" id="tutorials-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Tutorial Modal -->
+  <div class="modal-overlay" id="tutorial-modal">
+    <div class="modal" style="max-width:720px;">
+      <div class="modal-header">
+        <h3 id="modal-title">Qo'llanma</h3>
+        <button class="modal-close" onclick="Tutorials.close()" aria-label="Yopish">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0;">
+        <span>© 2026 PC USTA</span>
+        <span data-i18n="footer_creator">Creator: Tohir</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/language.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const Tutorials = {
+      data: [
+        {
+          id: 'win11',
+          icon: '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+          title: 'Windows 11 sozlash',
+          desc: "Yangi o'rnatilgan Windows 11 ni optimallashtirish bo'yicha asosiy qadamlar.",
+          badge: 'Windows',
+          badgeClass: 'badge-primary',
+          video: 'https://www.youtube.com/embed/EO0_q2czpYk',
+          steps: [
+            'Settings → System → About orqali Windows versiyasini tekshiring.',
+            'Settings → Windows Update → Check for updates — barcha yangilanishlarni o\'rnating.',
+            'Settings → Apps → Startup — keraksiz dasturlarni o\'chiring (Disable).',
+            'Settings → System → Display — Scale va Resolution ni moslashtiring.',
+            'Settings → Personalization → Taskbar — keraksiz belgilarni yashiring.',
+            'Settings → Privacy & security — keraksiz ruxsatlarni cheklang.',
+            'Storage Sense ni yoqing: Settings → System → Storage → Storage Sense.',
+            'BitLocker va Windows Hello ni xohlasangiz sozlang.'
+          ],
+          note: 'Yangi o\'rnatishdan keyin kamida 1 marta to\'liq Windows Update qiling, keyin optimallashtiring.'
+        },
+        {
+          id: 'driver',
+          icon: '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+          title: "Drayver o'rnatish",
+          desc: "GPU, chipset va tarmoq drayverlarini xavfsiz o'rnatish.",
+          badge: 'Driver',
+          badgeClass: 'badge-primary',
+          video: 'https://www.youtube.com/embed/BYTOU8tBTd8',
+          steps: [
+            'Avvalo Device Manager ni oching (Win + X → Device Manager).',
+            'Sariq undov belgisi bor qurilmalarni toping.',
+            'GPU: NVIDIA → GeForce Experience yoki AMD → Adrenalin; Intel → Intel Driver & Support Assistant.',
+            'Chipset: motherboard ishlab chiqaruvchi saytidan (ASUS, MSI, Gigabyte...) yuklab oling.',
+            'Tarmoq (Wi-Fi/Ethernet): laptop/motherboard modeliga mos drayverni yuklang.',
+            'Drayverni o\'rnatishdan oldin eski versiyani o\'chirish shart emas (ko\'pincha Setup o\'zi yangilaydi).',
+            'O\'rnatgandan keyin kompyuterni qayta yoqing.',
+            'Device Manager da yana tekshiring — sariq belgilar yo\'qolgan bo\'lishi kerak.'
+          ],
+          note: 'Noma\'lum saytlardan drayver yuklamang. Faqat rasmiy ishlab chiqaruvchi saytlaridan foydalaning.'
+        },
+        {
+          id: 'clean',
+          icon: '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+          title: 'Kompyuterni tozalash',
+          desc: 'Ichki changni tozalash va termal pastani yangilash.',
+          badge: 'Hardware',
+          badgeClass: 'badge-success',
+          video: 'https://www.youtube.com/embed/j68xI37J0V4',
+          steps: [
+            'Kompyuterni o\'chiring va quvvat kabelini uzing (laptopda batareyani ham, agar mumkin bo\'lsa).',
+            'Korpusni oching (vintlar bilan). Statik elektrdan ehtiyot bo\'ling.',
+            'Siqilgan havo (compressed air) bilan ventilyatorlar, radiator va fan larni tozalang.',
+            'Changni ichkariga surib yubormang — tashqariga puflang.',
+            'CPU radiatorini olib, eski termal pastani spirtda tozalang.',
+            'Yangi termal pasta (no\'xat miqdorida) qo\'ying va radiatori qayta o\'rnating.',
+            'Korpusni yoping, quvvatni ulang va ishga tushiring.',
+            'HWMonitor yoki Core Temp bilan haroratni tekshiring.'
+          ],
+          note: 'Kafolat muddati ichida bo\'lsa, korpusni ochish kafolatni bekor qilishi mumkin. Servisga murojaat qiling.'
+        },
+        {
+          id: 'gaming',
+          icon: '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/></svg>',
+          title: 'Gaming optimizatsiya',
+          desc: 'FPS oshirish, Game Mode va NVIDIA/AMD sozlamalari.',
+          badge: 'Gaming',
+          badgeClass: 'badge-warning',
+          video: 'https://www.youtube.com/embed/6tqHnnkc5-k',
+          steps: [
+            'Settings → Gaming → Game Mode ni yoqing.',
+            'Settings → System → Display → Graphics — o\'yinni High performance ga qo\'ying.',
+            'NVIDIA Control Panel yoki AMD Software da Power management → Prefer maximum performance.',
+            'O\'yin ichida: V-Sync o\'chirish (yoki Adaptive), past shadow/anti-aliasing sinab ko\'ring.',
+            'Background dagi Discord, brauzer, launcherlarni yoping.',
+            'Windows Game Bar (Win+G) orqali FPS ni kuzating.',
+            'GPU drayverini yangilang (Game Ready / Adrenalin).',
+            'Agar qizib ketsa — FPS limit (masalan 60/144) qo\'ying.'
+          ],
+          note: 'Eng yuqori sozlamalar har doim yaxshi emas. Barqaror FPS muhimroq.'
+        },
+        {
+          id: 'internet',
+          icon: '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>',
+          title: 'Internet sozlash',
+          desc: 'DNS, Wi-Fi va tarmoq muammolarini bartaraf etish.',
+          badge: 'Network',
+          badgeClass: 'badge-primary',
+          video: 'https://www.youtube.com/embed/lUfJo5yTfNw',
+          steps: [
+            'Router va modemni 30 soniya o\'chirib, qayta yoqing.',
+            'Settings → Network & internet → Status → Network reset (kerak bo\'lsa).',
+            'DNS ni o\'zgartirish: Adapter options → Wi-Fi/Ethernet → Properties → IPv4 → Use the following DNS: 8.8.8.8 va 8.8.4.4 (yoki 1.1.1.1).',
+            'CMD (Admin): ipconfig /flushdns keyin ipconfig /renew.',
+            'Wi-Fi sekin bo\'lsa — 5 GHz tarmoqqa ulaning (agar router qo\'llasa).',
+            'Firewall va antivirus vaqtincha o\'chirib tekshiring (faqat test uchun).',
+            'Tarmoq drayverini Device Manager dan yangilang yoki ishlab chiqaruvchi saytidan o\'rnating.'
+          ],
+          note: 'Provayder muammosi bo\'lishi ham mumkin — boshqa qurilmada ham ishlamasa, ularga qo\'ng\'iroq qiling.'
+        },
+        {
+          id: 'battery',
+          icon: '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 10v4"/></svg>',
+          title: 'Laptop batareyasi',
+          desc: 'Batareya umrini uzaytirish va kalibratsiya.',
+          badge: 'Laptop',
+          badgeClass: 'badge-success',
+          video: 'https://www.youtube.com/embed/4aflzrjDyIc',
+          steps: [
+            'Settings → System → Power & battery — Battery saver ni kerak bo\'lganda yoqing.',
+            'Screen timeout ni qisqartiring (1–5 daqiqa).',
+            'Yorqinlikni pasaytiring; Auto brightness bo\'lsa yoqing.',
+            'Keraksiz background applarni yoping (Task Manager).',
+            'Bluetooth va Wi-Fi ishlatilmasa o\'chiring.',
+            'Kalibratsiya: 100% gacha quvvatlang → to\'liq ishlatib 5–10% gacha tushiring → yana 100% gacha quvvatlang (kompyuter o\'chiq holda ham mumkin).',
+            'Ba\'zi noutbuklarda BIOS/UEFI da Battery Health / Conservation Mode bor — 60–80% da ushlab turadi.',
+            'Eski batareya (3+ yil) almashtirishga muhtoj bo\'lishi mumkin.'
+          ],
+          note: 'Batareyani doim 0% gacha tushirish yoki 100% da uzoq saqlash umrini qisqartiradi. 20–80% oralig\'i yaxshi.'
+        }
+      ],
+
+      render() {
+        const grid = document.getElementById('tutorials-grid');
+        if (!grid) return;
+        grid.innerHTML = this.data.map(t => `
+          <div class="card hover-lift" style="cursor:pointer;" onclick="Tutorials.open('${t.id}')" role="button" tabindex="0">
+            <div class="card-icon">${t.icon}</div>
+            <h3>${t.title}</h3>
+            <p class="text-secondary" style="font-size:0.9rem;">${t.desc}</p>
+            <span class="badge ${t.badgeClass} mt-2">${t.badge}</span>
+            <div class="arrow" style="opacity:1;transform:none;margin-top:0.75rem;color:var(--accent);font-size:0.9rem;">O'qish →</div>
+          </div>
+        `).join('');
+      },
+
+      open(id) {
+        const t = this.data.find(x => x.id === id);
+        if (!t) return;
+        document.getElementById('modal-title').textContent = t.title;
+        const videoHtml = t.video ? `
+          <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:1.25rem;border:1px solid var(--border);">
+            <iframe src="${t.video}" title="${t.title}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+        ` : '';
+        document.getElementById('modal-body').innerHTML = `
+          <p class="text-secondary mb-3">${t.desc}</p>
+          ${videoHtml}
+          <h4 class="mb-2">Bosqichlar</h4>
+          <div class="steps-list">
+            ${t.steps.map((s, i) => `
+              <div class="step-item">
+                <div class="step-num">${i + 1}</div>
+                <div>${s}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="card mt-3" style="background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.3);">
+            <strong style="color:var(--warning);">Eslatma:</strong>
+            <p class="text-secondary" style="margin-top:0.35rem;font-size:0.9rem;">${t.note}</p>
+          </div>
+          <div class="mt-3">
+            <button class="btn btn-primary" onclick="Tutorials.close()">Yopish</button>
+          </div>
+        `;
+        document.getElementById('tutorial-modal').classList.add('active');
+      },
+
+      close() {
+        document.getElementById('tutorial-modal').classList.remove('active');
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      Tutorials.render();
+      // ESC to close
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') Tutorials.close();
+      });
+    });
+  </script>
+</body>
+</html>

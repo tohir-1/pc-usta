@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.svg">
+  <title>Xatoliklar katalogi — PC USTA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        PC USTA
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="diagnose.html" class="nav-link" data-i18n="nav_diagnose">Diagnostika</a>
+        <a href="ai-usta.html" class="nav-link" data-i18n="nav_ai">AI USTA</a>
+        <a href="pc-tools.html" class="nav-link" data-i18n="nav_tools">PC Tools</a>
+        <a href="error-library.html" class="nav-link active" data-i18n="nav_errors">Xatoliklar</a>
+        <a href="tutorials.html" class="nav-link" data-i18n="nav_tutorials">Qo'llanmalar</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle"></button>
+        <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Kirish</a>
+        <button class="mobile-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding-top:100px;min-height:100vh;">
+    <div class="container">
+      <div class="section-header">
+        <h1 data-i18n="nav_errors">Xatoliklar katalogi</h1>
+        <p>Windows, BSOD, drayver va tarmoq xatoliklarini qidiring</p>
+      </div>
+
+      <div class="form-group" style="max-width:480px;margin:0 auto 2rem;">
+        <input type="text" class="form-input" id="error-search" placeholder="Xatolik kodi yoki nomi..." oninput="ErrorLib.filter()">
+      </div>
+
+      <div class="flex gap-1 mb-3" style="justify-content:center;flex-wrap:wrap;" id="error-cats">
+        <button class="btn btn-sm btn-primary" data-cat="all" onclick="ErrorLib.setCat('all')">Hammasi</button>
+        <button class="btn btn-sm btn-outline" data-cat="bsod" onclick="ErrorLib.setCat('bsod')">BSOD</button>
+        <button class="btn btn-sm btn-outline" data-cat="windows" onclick="ErrorLib.setCat('windows')">Windows</button>
+        <button class="btn btn-sm btn-outline" data-cat="driver" onclick="ErrorLib.setCat('driver')">Driver</button>
+        <button class="btn btn-sm btn-outline" data-cat="network" onclick="ErrorLib.setCat('network')">Network</button>
+      </div>
+
+      <div class="problem-list" id="error-list"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0;">
+        <span>© 2026 PC USTA</span>
+        <span data-i18n="footer_creator">Creator: Tohir</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/language.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const ErrorLib = {
+      cat: 'all',
+      errors: [
+        { code: 'MEMORY_MANAGEMENT', cat: 'bsod', title: 'MEMORY_MANAGEMENT', desc: 'RAM yoki drayver muammosi. Memory Diagnostic ishga tushiring.' },
+        { code: 'IRQL_NOT_LESS_OR_EQUAL', cat: 'bsod', title: 'IRQL_NOT_LESS_OR_EQUAL', desc: 'Drayver yoki apparat xatosi. Oxirgi drayverni rollback qiling.' },
+        { code: 'SYSTEM_SERVICE_EXCEPTION', cat: 'bsod', title: 'SYSTEM_SERVICE_EXCEPTION', desc: 'Tizim xizmati yoki drayver nosozligi.' },
+        { code: '0x80070005', cat: 'windows', title: 'Access Denied (0x80070005)', desc: 'Ruxsat muammosi. Administrator huquqi bilan ishga tushiring.' },
+        { code: '0x80070002', cat: 'windows', title: 'File Not Found (0x80070002)', desc: 'Fayl topilmadi. Windows Update yoki tizim tiklash.' },
+        { code: 'CODE 43', cat: 'driver', title: 'Device Code 43', desc: 'Qurilma to\'xtatildi. Drayverni o\'chirib qayta o\'rnating.' },
+        { code: 'CODE 10', cat: 'driver', title: 'Device Code 10', desc: 'Qurilma ishga tushmadi. Drayver yangilang.' },
+        { code: 'ERR_CONNECTION_REFUSED', cat: 'network', title: 'ERR_CONNECTION_REFUSED', desc: 'Ulanish rad etildi. Firewall va proxy ni tekshiring.' },
+        { code: 'DNS_PROBE_FINISHED_NXDOMAIN', cat: 'network', title: 'DNS_PROBE_FINISHED_NXDOMAIN', desc: 'DNS topilmadi. DNS ni 8.8.8.8 ga o\'zgartiring.' },
+        { code: 'PAGE_FAULT_IN_NONPAGED_AREA', cat: 'bsod', title: 'PAGE_FAULT_IN_NONPAGED_AREA', desc: 'Xotira yoki disk xatosi. chkdsk va Memory Diagnostic.' },
+      ],
+      setCat(c) {
+        this.cat = c;
+        document.querySelectorAll('#error-cats .btn').forEach(b => {
+          b.className = b.dataset.cat === c ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+        });
+        this.filter();
+      },
+      filter() {
+        const q = (document.getElementById('error-search')?.value || '').toLowerCase();
+        const list = this.errors.filter(e => {
+          const matchCat = this.cat === 'all' || e.cat === this.cat;
+          const matchQ = !q || e.code.toLowerCase().includes(q) || e.title.toLowerCase().includes(q) || e.desc.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        document.getElementById('error-list').innerHTML = list.map(e => `
+          <div class="card" style="padding:1.25rem;">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="badge badge-danger">${e.code}</span>
+              <span class="badge badge-primary">${e.cat}</span>
+            </div>
+            <h4>${e.title}</h4>
+            <p class="text-secondary" style="font-size:0.9rem;margin-top:0.35rem;">${e.desc}</p>
+          </div>
+        `).join('') || '<p class="text-center text-secondary">Hech narsa topilmadi</p>';
+      },
+      init() { this.filter(); }
+    };
+    document.addEventListener('DOMContentLoaded', () => ErrorLib.init());
+  </script>
+</body>
+</html>

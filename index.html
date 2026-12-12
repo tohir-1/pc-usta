@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PC USTA — Kompyuter diagnostikasi platformasi. Muammolarni aniqlang va bosqichma-bosqich yeching.">
+  <meta name="theme-color" content="#080D18">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.svg">
+  <title>PC USTA — Kompyuter Diagnostikasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        PC USTA
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="diagnose.html" class="nav-link" data-i18n="nav_diagnose">Diagnostika</a>
+        <a href="ai-usta.html" class="nav-link" data-i18n="nav_ai">AI USTA</a>
+        <a href="pc-tools.html" class="nav-link" data-i18n="nav_tools">PC Tools</a>
+        <a href="error-library.html" class="nav-link" data-i18n="nav_errors">Xatoliklar</a>
+        <a href="tutorials.html" class="nav-link" data-i18n="nav_tutorials">Qo'llanmalar</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme"></button>
+        <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Kirish</a>
+        <a href="register.html" class="btn btn-primary btn-sm" data-i18n="nav_register">Ro'yxatdan o'tish</a>
+        <button class="mobile-toggle" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text animate-fade-up">
+          <div class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+            <span data-i18n="hero_badge">Professional diagnostika platformasi</span>
+          </div>
+          <h1 data-i18n="hero_title">Kompyuteringizni <span class="gradient-text">PC USTA</span> bilan tekshiring!</h1>
+          <p class="hero-desc" data-i18n="hero_desc">Kompyuteringizdagi muammolarni aniqlang, sabablarini bilib oling va ularni bosqichma-bosqich hal qiling.</p>
+          <div class="hero-actions">
+            <a href="diagnose.html" class="btn btn-primary btn-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span data-i18n="hero_btn_diag">Diagnostikani boshlash</span>
+            </a>
+            <a href="ai-usta.html" class="btn btn-outline btn-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span data-i18n="hero_btn_ai">AI USTA bilan suhbat</span>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-value" data-count="12500">0</div>
+              <div class="stat-label" data-i18n="hero_stat_users">Foydalanuvchilar</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-count="48000">0</div>
+              <div class="stat-label" data-i18n="hero_stat_diags">Diagnostikalar</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-count="120">0</div>
+              <div class="stat-label" data-i18n="hero_stat_problems">Muammolar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual animate-fade-up">
+          <div class="dashboard-preview animate-float">
+            <div class="preview-header">
+              <div class="preview-dot red"></div>
+              <div class="preview-dot yellow"></div>
+              <div class="preview-dot green"></div>
+              <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted);">PC Health</span>
+            </div>
+            <div class="preview-grid">
+              <div class="preview-card">
+                <div class="label">CPU</div>
+                <div class="value" style="color:var(--accent);">34%</div>
+                <div class="bar"><div class="bar-fill" style="width:34%;"></div></div>
+              </div>
+              <div class="preview-card">
+                <div class="label">RAM</div>
+                <div class="value" style="color:var(--warning);">67%</div>
+                <div class="bar"><div class="bar-fill" style="width:67%;background:linear-gradient(90deg,#F59E0B,#EF4444);"></div></div>
+              </div>
+              <div class="preview-card">
+                <div class="label">Disk</div>
+                <div class="value" style="color:var(--success);">42%</div>
+                <div class="bar"><div class="bar-fill" style="width:42%;background:linear-gradient(90deg,#22C55E,#16A34A);"></div></div>
+              </div>
+              <div class="preview-card">
+                <div class="label">Temp</div>
+                <div class="value" style="color:var(--accent);">58°C</div>
+                <div class="bar"><div class="bar-fill" style="width:48%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="section_features">PC USTA imkoniyatlari</h2>
+        <p data-i18n="section_features_desc">Nima uchun minglab foydalanuvchilar bizni tanlaydi</p>
+      </div>
+      <div class="grid-4 stagger">
+        <div class="card feature-card hover-lift">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3 data-i18n="feat_smart">Smart Diagnostika</h3>
+          <p data-i18n="feat_smart_desc">Savol-javob asosida muammoni aniqlash va yechim berish</p>
+        </div>
+        <div class="card feature-card hover-lift">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 data-i18n="feat_ai">AI Texnik Yordamchi</h3>
+          <p data-i18n="feat_ai_desc">Gemini asosidagi aqlli suhbatdosh 24/7 yordam beradi</p>
+        </div>
+        <div class="card feature-card hover-lift">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3 data-i18n="feat_tools">20+ PC Tools</h3>
+          <p data-i18n="feat_tools_desc">Tezlik testi, klaviatura, sichqoncha va boshqa testlar</p>
+        </div>
+        <div class="card feature-card hover-lift">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          </div>
+          <h3 data-i18n="feat_errors">Xatoliklar katalogi</h3>
+          <p data-i18n="feat_errors_desc">BSOD, drayver va tarmoq xatoliklarini tushuntirish</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Problems -->
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="section_popular">Mashhur muammolar</h2>
+        <p data-i18n="section_popular_desc">Eng ko'p uchraydigan kompyuter muammolari</p>
+      </div>
+      <div class="problem-list stagger">
+        <a href="diagnose.html?p=slow" class="problem-item">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div class="info"><h4 data-i18n="p_slow">Kompyuter sekin ishlayapti</h4><span>CPU / RAM / Disk</span></div>
+        </a>
+        <a href="diagnose.html?p=bsod" class="problem-item">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
+          <div class="info"><h4 data-i18n="p_bsod">Blue Screen (BSOD)</h4><span>Windows / Driver</span></div>
+        </a>
+        <a href="diagnose.html?p=overheat" class="problem-item">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></div>
+          <div class="info"><h4 data-i18n="p_overheat">Kompyuter qizib ketyapti</h4><span>Cooling / Dust</span></div>
+        </a>
+        <a href="diagnose.html?p=internet" class="problem-item">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
+          <div class="info"><h4 data-i18n="p_internet">Internet ishlamayapti</h4><span>Network / Wi-Fi</span></div>
+        </a>
+        <a href="diagnose.html?p=fps" class="problem-item">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></svg></div>
+          <div class="info"><h4 data-i18n="p_fps">O'yinlarda FPS tushib ketayapti</h4><span>GPU / Drivers</span></div>
+        </a>
+        <a href="diagnose.html?p=battery" class="problem-item">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 10v4"/></svg></div>
+          <div class="info"><h4 data-i18n="p_battery">Batareya tez tugayapti</h4><span>Laptop / Power</span></div>
+        </a>
+      </div>
+      <div class="text-center mt-4">
+        <a href="diagnose.html" class="btn btn-primary" data-i18n="hero_btn_diag">Diagnostikani boshlash</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="section_categories">Diagnostika kategoriyalari</h2>
+        <p data-i18n="section_categories_desc">Qurilmangiz turiga mos diagnostikani tanlang</p>
+      </div>
+      <div class="grid-4 stagger">
+        <a href="diagnose.html?d=desktop" class="card category-card hover-lift">
+          <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h4 data-i18n="diag_desktop">Desktop PC</h4>
+          <p>Stol kompyuterlari uchun</p>
+          <div class="arrow">Boshlash →</div>
+        </a>
+        <a href="diagnose.html?d=laptop" class="card category-card hover-lift">
+          <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M2 16h20"/></svg></div>
+          <h4 data-i18n="diag_laptop">Laptop</h4>
+          <p>Noutbuklar uchun</p>
+          <div class="arrow">Boshlash →</div>
+        </a>
+        <a href="diagnose.html?d=gaming" class="card category-card hover-lift">
+          <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/></svg></div>
+          <h4 data-i18n="diag_gaming">Gaming PC</h4>
+          <p>O'yin kompyuterlari</p>
+          <div class="arrow">Boshlash →</div>
+        </a>
+        <a href="diagnose.html?d=workstation" class="card category-card hover-lift">
+          <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h4 data-i18n="diag_workstation">Workstation</h4>
+          <p>Professional ish stansiyalari</p>
+          <div class="arrow">Boshlash →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools preview -->
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="section_tools">Eng ko'p ishlatiladigan vositalar</h2>
+        <p data-i18n="section_tools_desc">Tez va qulay PC test vositalari</p>
+      </div>
+      <div class="tools-grid stagger">
+        <a href="pc-tools.html#keyboard" class="card tool-card hover-lift">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M10 14h4M16 14h.01M18 14h.01"/></svg></div>
+          <h4 data-i18n="tool_keyboard">Klaviatura test</h4>
+        </a>
+        <a href="pc-tools.html#mouse" class="card tool-card hover-lift">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/></svg></div>
+          <h4 data-i18n="tool_mouse">Sichqoncha test</h4>
+        </a>
+        <a href="pc-tools.html#resolution" class="card tool-card hover-lift">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h4 data-i18n="tool_resolution">Ekran o'lchami</h4>
+        </a>
+        <a href="pc-tools.html#ip" class="card tool-card hover-lift">
+          <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h4 data-i18n="tool_ip">IP manzil</h4>
+        </a>
+      </div>
+      <div class="text-center mt-4">
+        <a href="pc-tools.html" class="btn btn-outline">Barcha vositalar →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            PC USTA
+          </a>
+          <p data-i18n="slogan">Kompyuteringizda muammo bormi? PC USTA yordam beradi!</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platforma</h4>
+          <a href="diagnose.html" data-i18n="nav_diagnose">Diagnostika</a>
+          <a href="ai-usta.html" data-i18n="nav_ai">AI USTA</a>
+          <a href="pc-tools.html" data-i18n="nav_tools">PC Tools</a>
+          <a href="error-library.html" data-i18n="nav_errors">Xatoliklar</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hisob</h4>
+          <a href="login.html" data-i18n="nav_login">Kirish</a>
+          <a href="register.html" data-i18n="nav_register">Ro'yxatdan o'tish</a>
+          <a href="my-pc.html" data-i18n="nav_mypc">Mening PCim</a>
+          <a href="history.html" data-i18n="nav_history">Tarix</a>
+        </div>
+        <div class="footer-col">
+          <h4>Yordam</h4>
+          <a href="tutorials.html" data-i18n="nav_tutorials">Qo'llanmalar</a>
+          <a href="#">FAQ</a>
+          <a href="#">Kontakt</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PC USTA. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></span>
+        <span data-i18n="footer_creator">Creator: Tohir</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/language.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

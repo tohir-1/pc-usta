@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.svg">
+  <title>PC Tools — PC USTA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        PC USTA
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="diagnose.html" class="nav-link" data-i18n="nav_diagnose">Diagnostika</a>
+        <a href="ai-usta.html" class="nav-link" data-i18n="nav_ai">AI USTA</a>
+        <a href="pc-tools.html" class="nav-link active" data-i18n="nav_tools">PC Tools</a>
+        <a href="error-library.html" class="nav-link" data-i18n="nav_errors">Xatoliklar</a>
+        <a href="tutorials.html" class="nav-link" data-i18n="nav_tutorials">Qo'llanmalar</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-toggle"></button>
+        <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Kirish</a>
+        <button class="mobile-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding-top:100px;min-height:100vh;">
+    <div class="container">
+      <div class="section-header">
+        <h1 data-i18n="tools_title">PC Tools</h1>
+        <p data-i18n="tools_desc">Brauzer orqali ishlaydigan foydali vositalar</p>
+      </div>
+
+      <div class="tools-grid stagger" id="tools-list">
+        <!-- Filled by tools.js -->
+      </div>
+
+      <!-- Tool panels (hidden by default) -->
+      <div id="tool-panel" class="card mt-4" style="display:none;max-width:800px;margin:2rem auto 0;"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0;">
+        <span>© 2026 PC USTA</span>
+        <span data-i18n="footer_creator">Creator: Tohir</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/language.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>
